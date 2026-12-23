@@ -945,7 +945,7 @@
     .archive-intro {
       width: var(--page);
       margin: 0 auto;
-      padding: 82px 0 66px;
+      padding: 64px 0 52px;
       display: grid;
       grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.7fr);
       gap: 88px;
@@ -998,13 +998,112 @@
     }
 
     .archive-controls {
-      display: grid;
-      grid-template-columns: minmax(120px, 1fr) 230px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
       gap: 28px;
-      align-items: end;
-      padding: 24px 0 22px;
       border-top: 1px solid var(--ink);
       border-bottom: 1px solid var(--rule);
+    }
+
+    .archive-tabs {
+      display: flex;
+      gap: 34px;
+      min-width: 0;
+    }
+
+    .archive-tabs button {
+      margin: 0 0 -1px;
+      padding: 22px 0 18px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      background: none;
+      font: 600 13px/1.2 var(--sans);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .archive-tabs button:hover {
+      color: var(--ink);
+    }
+
+    .archive-tabs button[aria-selected="true"] {
+      border-bottom-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .archive-tabs button:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 4px;
+    }
+
+    .archive-controls .archive-count {
+      padding-bottom: 20px;
+      white-space: nowrap;
+    }
+
+    .archive-view-note {
+      max-width: 720px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font: 500 15px/1.6 var(--sans);
+    }
+
+    .insight-entry.is-compact {
+      grid-template-columns: 54px minmax(0, 1fr) 42px;
+      align-items: center;
+      padding: 24px 0 26px;
+    }
+
+    .insight-entry.is-compact .insight-sequence {
+      padding-top: 0;
+    }
+
+    .insight-entry.is-compact .insight-meta {
+      margin-bottom: 8px;
+    }
+
+    .insight-entry.is-compact .insight-title {
+      max-width: 860px;
+      font-size: 27px;
+      line-height: 1.12;
+    }
+
+    .insight-entry.is-compact .insight-summary {
+      max-width: 860px;
+      margin-top: 9px;
+      font-size: 15px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 1;
+      overflow: hidden;
+    }
+
+    .insight-more {
+      padding: 22px 0 24px;
+    }
+
+    .insight-more button {
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: none;
+      font: 600 12px/1.3 var(--sans);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+      cursor: pointer;
+    }
+
+    .insight-more button + button {
+      margin-left: 30px;
     }
 
     .archive-count {
@@ -1265,13 +1364,51 @@
         padding-bottom: 72px;
       }
 
-      .archive-controls {
-        grid-template-columns: 1fr;
-        gap: 18px;
+      .archive-controls .archive-count {
+        display: none;
       }
 
-      .archive-count {
-        margin-bottom: 4px;
+      .archive-tabs {
+        gap: 18px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .archive-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .archive-tabs button {
+        font-size: 11.5px;
+        letter-spacing: 0.05em;
+      }
+
+      .insight-entry.is-compact .insight-summary {
+        display: none;
+      }
+
+      .insight-entry.is-compact {
+        padding: 22px 54px 24px 0;
+      }
+
+      .insight-entry.is-compact .insight-sequence {
+        margin-bottom: 10px;
+      }
+
+      .insight-entry.is-compact .insight-title {
+        font-size: 23px;
+      }
+
+      .insight-entry.is-compact .insight-open {
+        top: 22px;
+      }
+
+      .insight-more button {
+        display: block;
+      }
+
+      .insight-more button + button {
+        margin: 18px 0 0;
       }
 
       .insight-entry {
@@ -1343,27 +1480,27 @@
       <div>
         <p class="archive-kicker">Pragmatic Capital Management</p>
         <h1 id="archive-title">Institutional Insights</h1>
-        <p class="archive-summary">Research and perspective on the behavior of public markets, written for institutions investing toward long-term missions.</p>
+        <p class="archive-summary">Research and perspective on the businesses institutions own and the markets that price them, written for institutions investing toward long-term missions.</p>
       </div>
       <aside class="archive-scope">
         <strong>The publication</strong>
-        Each Insight grounds a market observation in data, explains what it reveals about investor behavior and shows how institutions can apply it to their own portfolios.
+        Each Insight takes one change, in artificial intelligence or in the market itself, grounds it in evidence, and explains what it means for the businesses institutions own.
       </aside>
     </section>
 
     <section class="archive-shell" aria-labelledby="archive-heading">
       <div class="archive-controls">
-        <p class="archive-count" id="archive-heading" aria-live="polite"><strong id="result-count">0</strong> <span id="result-label">insights</span></p>
-        <div class="archive-control">
-          <label for="topic-filter">Topic</label>
-          <select id="topic-filter">
-            <option value="">All topics</option>
-          </select>
+        <div class="archive-tabs" role="tablist" aria-label="Browse Institutional Insights">
+          <button type="button" role="tab" id="tab-recent" data-view="recent" aria-controls="insight-list" aria-selected="true">Recent</button>
+          <button type="button" role="tab" id="tab-ai" data-view="ai" aria-controls="insight-list" aria-selected="false" tabindex="-1">AI in Business</button>
+          <button type="button" role="tab" id="tab-markets" data-view="markets" aria-controls="insight-list" aria-selected="false" tabindex="-1">Market Behavior</button>
         </div>
+        <p class="archive-count" id="archive-heading" aria-live="polite"><strong id="result-count">0</strong> <span id="result-label">insights</span></p>
       </div>
+      <p class="archive-view-note" id="view-note"></p>
 
-      <div class="insight-list" id="insight-list"></div>
-      <p class="archive-empty" id="archive-empty" hidden>No insights match this search.</p>
+      <div class="insight-list" id="insight-list" role="tabpanel" aria-labelledby="tab-recent"></div>
+      <p class="archive-empty" id="archive-empty" hidden>No insights here yet.</p>
     </section>
 
     <section class="archive-lens" aria-labelledby="lens-title">
@@ -1519,7 +1656,8 @@
     const empty = document.getElementById("archive-empty");
     const resultCount = document.getElementById("result-count");
     const resultLabel = document.getElementById("result-label");
-    const topicFilter = document.getElementById("topic-filter");
+    const viewNote = document.getElementById("view-note");
+    const tabs = [...document.querySelectorAll(".archive-tabs button")];
 
     const createElement = (tag, className, text) => {
       const element = document.createElement(tag);
@@ -1528,15 +1666,17 @@
       return element;
     };
 
-    const topics = [...new Set(insights.map((insight) => insight.topic))].sort();
-    topics.forEach((topic) => {
-      const option = createElement("option", "", topic);
-      option.value = topic;
-      topicFilter.append(option);
-    });
+    // Each Insight belongs to one subject tab. Anything about artificial intelligence goes to "ai"; the rest to "markets".
+    const subjectOf = (insight) => insight.subject || (insight.topic === "Artificial Intelligence" ? "ai" : "markets");
+    const views = {
+      recent: { note: "" },
+      ai: { note: "How artificial intelligence is changing what businesses earn, and which businesses it helps." },
+      markets: { note: "How the market\u2019s largest investors behave, and what that means for institutions with long horizons." }
+    };
+    const RECENT_COUNT = 4;
 
-    const renderInsight = (insight) => {
-      const article = createElement("article", "insight-entry");
+    const renderInsight = (insight, compact) => {
+      const article = createElement("article", compact ? "insight-entry is-compact" : "insight-entry");
       const sequence = createElement("span", "insight-sequence", String(insight.sequence).padStart(2, "0"));
       const content = createElement("div", "insight-content");
       const meta = createElement("p", "insight-meta", insight.topic + " / " + insight.dateLabel);
@@ -1560,26 +1700,70 @@
       open.title = "Read " + insight.title;
       open.setAttribute("aria-label", "Read " + insight.title);
 
-      article.append(sequence, content, stats, open);
+      if (compact) article.append(sequence, content, open);
+      else article.append(sequence, content, stats, open);
       return article;
     };
 
-    const renderArchive = () => {
-      const topic = topicFilter.value;
-      const filtered = insights
-        .filter((insight) => !topic || insight.topic === topic)
-        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.sequence - a.sequence);
+    let view = "recent";
 
+    const renderArchive = () => {
+      const sorted = [...insights].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.sequence - a.sequence);
       const fragment = document.createDocumentFragment();
-      filtered.forEach((insight) => fragment.append(renderInsight(insight)));
+      let shown;
+
+      if (view === "recent") {
+        shown = sorted.slice(0, RECENT_COUNT);
+        shown.forEach((insight, index) => fragment.append(renderInsight(insight, index > 0)));
+        const more = createElement("div", "insight-more");
+        [["ai", "All AI in Business"], ["markets", "All Market Behavior"]].forEach(([target, label]) => {
+          const button = createElement("button", "", label + " " + String.fromCharCode(8594));
+          button.type = "button";
+          button.addEventListener("click", () => setView(target, true));
+          more.append(button);
+        });
+        fragment.append(more);
+      } else {
+        shown = sorted.filter((insight) => subjectOf(insight) === view);
+        shown.forEach((insight) => fragment.append(renderInsight(insight, true)));
+      }
+
+      const count = view === "recent" ? insights.length : shown.length;
       list.replaceChildren(fragment);
-      resultCount.textContent = String(filtered.length);
-      resultLabel.textContent = filtered.length === 1 ? "insight" : "insights";
-      empty.hidden = filtered.length !== 0;
+      list.setAttribute("aria-labelledby", "tab-" + view);
+      viewNote.textContent = views[view].note;
+      viewNote.hidden = !views[view].note;
+      resultCount.textContent = String(count);
+      resultLabel.textContent = count === 1 ? "insight" : "insights";
+      empty.hidden = shown.length !== 0;
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.view === view;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
     };
 
-    topicFilter.addEventListener("change", renderArchive);
-    renderArchive();
+    const setView = (next, fromUser) => {
+      view = views[next] ? next : "recent";
+      renderArchive();
+      if (fromUser) {
+        history.replaceState(null, "", view === "recent" ? location.pathname : "#" + view);
+        const top = document.querySelector(".archive-controls").getBoundingClientRect().top;
+        if (top < 0) window.scrollBy(0, top - 12);
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => setView(tab.dataset.view, true));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        const next = tabs[(index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        setView(next.dataset.view, true);
+      });
+    });
+    window.addEventListener("hashchange", () => setView(location.hash.slice(1), false));
+    setView(location.hash.slice(1), false);
   </script>
 </body>
 </html>
